@@ -17,6 +17,9 @@ BANNER = ('<div style="background:#facc15;color:#3b2f00;border-radius:10px;paddi
 MOCK = """<script src="core.js"></script>
 <script>
 (function () {
+  // 網址加 ?y=2027 可以假裝今年是 2027，預覽跨年後的樣子（只有 LAB 有）
+  const labYear = Number(new URLSearchParams(location.search).get('y'));
+  if (labYear) window.LAB_YEAR = labYear;
   const realFetch = window.fetch.bind(window);
   const reply = obj => Promise.resolve(new Response(JSON.stringify(obj), { headers: { 'Content-Type': 'application/json' } }));
   let state = null;
